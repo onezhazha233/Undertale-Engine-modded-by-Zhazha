@@ -6,6 +6,7 @@ Item_Set(_item_slot,Item_GetArmor());
 Item_SetArmor(object_index);
 
 Player_SetDefItem(3);
+Player_SetInvItem(0);
 
 audio_play_sound(snd_item_equip,0,false);
 

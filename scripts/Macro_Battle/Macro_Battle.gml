@@ -59,6 +59,14 @@ function Macro_Battle(){
 		TURN_END
 	};
 
+	enum BATTLE_KR_TYPE{
+		NORMAL,
+		BLUE,
+		ORANGE,
+		MENU,
+		MENU_BOTTOM
+	};
+
 	enum BATTLE_TURN_EVENT{
 		TURN_PREPARATION_START,
 		TURN_PREPARATION_END,

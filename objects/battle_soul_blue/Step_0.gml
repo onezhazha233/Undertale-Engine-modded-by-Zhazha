@@ -107,8 +107,6 @@ if(Battle_GetState()==BATTLE_STATE.IN_TURN && moveable){
 	x += xx*move;
 	y += yy*move;
 
-	global.is_moving=0;
-
 	//跳跃轴：只有重力反方向的键(jump_input)能起跳
 	if(Input_IsHeld(jump_input)){
 		if(move<0){
@@ -147,6 +145,9 @@ else{
 	impact=0;
 	on_block=0;
 	on_platform=0;
+	inst_plat=noone;
 	on_board=0;
 	touching_ceiling=false;
 }
+
+global.is_moving=IsMoving();

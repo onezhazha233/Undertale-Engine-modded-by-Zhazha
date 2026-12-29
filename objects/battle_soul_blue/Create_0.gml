@@ -10,11 +10,33 @@ touching_ceiling=false;
 inst_plat=noone;
 
 jump_state=0;
-//0为在地上不动 1为向上跳 2为自由下落
+//0为着地 1为向上跳 2为自由下落
 gravity_jump=0.15;
 gravity_fall=0.15;
 jump_speed=4.8;
 max_speed=20;
+
+IsOnStickyPlatform = function(){
+	if(jump_state!=0 || !on_platform || !instance_exists(inst_plat)){
+		return false;
+	}
+	return inst_plat.sticky;
+}
+
+IsMoving = function(){
+	if(Battle_GetState()!=BATTLE_STATE.IN_TURN || !moveable){
+		return false;
+	}
+	// 起跳首帧和最高点即使没有位移，也算在移动。
+	if(jump_state!=0 || HasMoved()){
+		return true;
+	}
+	// 碰撞结算时可能还没随板移动，反向走也可能抵消板子的位移。
+	if(IsOnStickyPlatform()){
+		return inst_plat.x!=inst_plat.xprevious || inst_plat.y!=inst_plat.yprevious;
+	}
+	return false;
+}
 
 Land = function(){
 	jump_state=0;
